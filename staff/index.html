@@ -1,2 +1,41 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101510"><meta name="robots" content="noindex,nofollow"><title>Area Staff — DorayakiMC</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../styles.css"></head><body class="staff-body"><main class="staff-card"><a class="brand" href="../index.html"><span class="brand-mark">D<span>.</span></span><span>DORAYAKI<small> STAFF PORTAL</small></span></a><div class="staff-lock">⌑</div><div class="section-kicker">AREA RISERVATA</div><h1>Portale staff</h1><p>Il pannello di gestione non è ancora attivo. Per proteggere account, ordini e dati dello staff, l'accesso deve essere collegato a un backend con autenticazione sicura.</p><div class="staff-notice"><strong>Nessun account o password è stato creato.</strong><br>Non inserire credenziali su una pagina non ancora configurata.</div><a class="button button-primary" href="https://discord.gg/8acE6AhBw" target="_blank" rel="noopener noreferrer">Contatta il team su Discord <span>↗</span></a><a class="staff-back" href="../index.html">← Torna al sito</a></main></body></html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101510"><meta name="robots" content="noindex,nofollow">
+  <title>Area Staff — DorayakiMC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="staff.css">
+  <script type="module" src="staff.js"></script>
+</head>
+<body class="staff-body">
+  <main class="staff-card">
+    <a class="brand" href="../index.html"><span class="brand-mark">D<span>.</span></span><span>DORAYAKI<small> STAFF PORTAL</small></span></a>
+    <div class="staff-lock" aria-hidden="true">⌑</div>
+    <div class="section-kicker">AREA RISERVATA</div>
+    <h1 id="page-title">Accedi al pannello</h1>
+    <p id="page-intro">Area riservata allo staff autorizzato di DorayakiMC.</p>
+
+    <div id="setup-message" class="staff-notice" role="status" hidden>
+      <strong>Configurazione necessaria.</strong><br>Collega il progetto Supabase e applica lo schema SQL indicato nel README. Non esiste una password predefinita.
+    </div>
+    <form id="login-form" class="staff-form" hidden>
+      <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required minlength="8">
+      <button class="button button-primary" type="submit">Accedi <span>→</span></button>
+      <button class="reset-link" id="reset-password" type="button">Invia email per reimpostare la password</button>
+    </form>
+    <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
+
+    <section id="dashboard" class="staff-dashboard" hidden>
+      <div class="signed-in">Connesso come <strong id="account-email"></strong></div>
+      <div class="role-chip" id="account-role"></div>
+      <h2 id="dashboard-title">Area Staff</h2>
+      <p>Accesso verificato dal backend. Gli strumenti di gestione ordini e contenuti non sono ancora collegati.</p>
+      <div id="admin-note" class="staff-notice" hidden><strong>Ruolo Admin attivo.</strong><br>Questo accesso non crea ancora strumenti di gestione: ordini, contenuti e membri staff richiedono le rispettive funzioni backend.</div>
+      <button class="button button-primary" id="sign-out" type="button">Esci <span>↗</span></button>
+    </section>
+    <a class="staff-back" href="../index.html">← Torna al sito</a>
+  </main>
+</body>
+</html>

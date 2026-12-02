@@ -1,24 +1,25 @@
 # DorayakiMC
 
-Sito statico multipagina per DorayakiMC: home, Survival, store e SMP in pagine distinte. Stile responsive e immagini fotografiche caricate da Unsplash.
+Sito statico multipagina: home, Survival, Store e SMP. Il portale staff include un login collegabile a Supabase; non sono state create credenziali iniziali né account fittizi.
 
-## Pubblicazione su GitHub Pages
+## Pubblicazione
 
-1. Apri **Settings → Pages**.
-2. In **Build and deployment**, seleziona **Deploy from a branch** e `main` / `/(root)`.
-3. Per il dominio web personalizzato, aggiungi il dominio in **Settings → Pages → Custom domain** e configura i record DNS indicati da GitHub. Non è stato aggiunto un file `CNAME` perché il dominio web esatto non è stato confermato.
+Configura GitHub Pages da **Settings → Pages**, selezionando branch `main` e cartella `/(root)`. Il dominio web personalizzato va aggiunto nelle impostazioni Pages e configurato secondo i record DNS indicati da GitHub.
 
-La scritta e l'indirizzo Minecraft attuali sono `dorayakimc.xyz`, come richiesto. Prima del lancio, verifica che il dominio sia registrato e che il DNS Minecraft (record A/SRV) punti al server giusto. Questo è diverso dal dominio del sito web su GitHub Pages.
+L'indirizzo Minecraft visualizzato è `dorayakimc.xyz`. Verifica che dominio e record DNS Minecraft puntino al server corretto. Discord: `https://discord.gg/8acE6AhBw`.
 
-## Contenuti da confermare
+## Login Admin/Staff (Supabase)
 
-- La pagina Store mostra i rank Survival nell'ordine richiesto: **Hero** (base), **Riso** (intermedio), **Network** (più alto). Prezzi e vantaggi restano da definire; gli acquisti non sono attivi.
-- SMP è una pagina separata con stato **Coming Soon**.
-- Invito Discord utilizzato: `https://discord.gg/8acE6AhBw`.
-- Le fotografie sono caricate da Unsplash; per immagini Minecraft personalizzate, aggiungere immagini autorizzate al repository e aggiornare `styles.css`.
+Il sito statico non può creare utenti o proteggere dati da solo. Il login usa Supabase Auth, mentre il ruolo viene letto da una tabella con Row Level Security. Per attivarlo:
 
-## PayPal e pannello staff
+1. Crea un progetto Supabase sotto il tuo account e configura **Authentication → URL Configuration** con il dominio del sito e l'URL `/staff/` tra i redirect consentiti.
+2. In `staff/config.js`, inserisci il **Project URL** e la **anon/public key** mostrati in Supabase → Project Settings → API. Queste due impostazioni sono pubbliche per i client web, ma le policy RLS sono indispensabili. **Non inserire mai la `service_role` key, password o segreti nel repository.**
+3. Esegui `database/staff-auth.sql` nel SQL Editor Supabase per creare la tabella ruoli e la policy di lettura del proprio ruolo.
+4. In Supabase → Authentication → Users, invita o crea l'utente con l'email che vuoi usare come Admin. Imposta una password robusta tramite il flusso di invito/reset password; non pubblicarla in chat o nel codice.
+5. Nel SQL Editor, aggiorna l'email segnaposto nello statement commentato in `database/staff-auth.sql`, esegui lo statement per assegnare il ruolo `admin` e poi accedi da `/staff/`.
 
-Il repository è un sito statico e GitHub Pages non esegue un backend. Per questo la pagina staff informa che l'area non è ancora attiva: **non esiste un login, account co-founder o pannello ordini sicuro**. Non inserire password o credenziali in file pubblici e non usare un login simulato lato browser.
+L'app non offre registrazione aperta e non contiene account o password predefiniti. Gli altri account vanno creati/invitati dal proprietario e i ruoli assegnati soltanto lato Supabase. Senza configurazione Supabase, il portale mostra esplicitamente che è da configurare.
 
-Per rendere operative autenticazione staff, ruoli (co-founder/staff), modifica contenuti, gestione ordini e pagamenti PayPal verificati serve un backend/database con controlli di accesso e webhook PayPal. Non sono state inventate credenziali o attivati pagamenti con un'email segnaposto. Una volta scelto il backend e fornito l'account PayPal Business, si può implementare il pannello in sicurezza.
+### Limiti attuali
+
+Il login autentica e distingue il ruolo Admin/Staff, ma **non** implementa ancora gestione ordini, modifica contenuti, inviti staff o pagamenti. Queste funzionalità richiedono tabelle/API backend dedicate, policy RLS di scrittura attentamente limitate e webhook PayPal verificati. Non accettare pagamenti finché la verifica server-side non è pronta.
