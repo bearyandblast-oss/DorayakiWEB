@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="DorayakiMC">
+  <rect width="512" height="512" rx="96" fill="#69c9ff"/>
+  <path d="M135 96h152c86 0 150 65 150 160S373 416 287 416H135c-24 0-43-19-43-43V139c0-24 19-43 43-43zm48 89v142h96c44 0 76-31 76-71s-32-71-76-71h-96z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="16"/>
+  <path d="M367 69l9 26 26 9-26 9-9 26-9-26-26-9 26-9z" fill="#fff"/>
+</svg>
