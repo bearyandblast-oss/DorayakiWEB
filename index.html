@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6d5dfc">
+  <meta name="description" content="Il sito ufficiale di DorayakiMC">
+  <title>DorayakiMC — Server Minecraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><span>🌟</span> Benvenuto su DorayakiMC! <a href="#shop">Scopri lo store</a></div>
+
+  <nav class="nav">
+    <a class="brand" href="#"><span class="brand-cube">D</span><span>Dorayaki<span>MC</span></span></a>
+    <button class="menu-button" aria-label="Apri menu" aria-expanded="false">☰</button>
+    <div class="nav-links">
+      <a class="active" href="#home">Home</a>
+      <a href="#shop">Store</a>
+      <a href="#features">Info</a>
+      <a href="#community">Community</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-glow glow-one"></div>
+      <div class="hero-glow glow-two"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> DAL 2026</div>
+        <h1>La tua avventura<br><em>inizia qui.</em></h1>
+        <p>Costruisci, esplora e divertiti nella community italiana di DorayakiMC. Un server pensato per ogni tipo di giocatore.</p>
+        <div class="hero-actions">
+          <button class="copy-ip" data-ip="play.dorayakimc.it"><span>play.dorayakimc.it</span><b>Copia IP</b></button>
+          <a class="discord-button" href="#community"><span>◉</span> Unisciti a Discord</a>
+        </div>
+        <div class="status"><i></i> <strong id="status-text">Server online</strong> <span>•</span> <b id="player-count">Gioca ora</b></div>
+      </div>
+
+      <div class="hero-art" aria-label="Illustrazione isometrica di Minecraft">
+        <div class="sun"></div>
+        <div class="cloud cloud-a"></div>
+        <div class="cloud cloud-b"></div>
+        <div class="island">
+          <div class="grass"></div>
+          <div class="dirt dirt-a"></div><div class="dirt dirt-b"></div><div class="dirt dirt-c"></div>
+          <div class="tree tree-left"><div class="trunk"></div><div class="leaves l1"></div><div class="leaves l2"></div><div class="leaves l3"></div></div>
+          <div class="tree tree-right"><div class="trunk"></div><div class="leaves l1"></div><div class="leaves l2"></div><div class="leaves l3"></div></div>
+          <div class="character"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="arm arm-left"></div><div class="arm arm-right"></div><div class="leg leg-left"></div><div class="leg leg-right"></div></div>
+        </div>
+        <div class="floating-block block-one"></div><div class="floating-block block-two"></div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <article><div class="feature-icon purple">⚡</div><div><h3>Prestazioni eccellenti</h3><p>Esperienza fluida, veloce e senza lag.</p></div></article>
+      <article><div class="feature-icon pink">🛡</div><div><h3>Community sicura</h3><p>Un ambiente moderato per divertirti.</p></div></article>
+      <article><div class="feature-icon orange">👥</div><div><h3>Sempre attivi</h3><p>Eventi e attività per tutta la community.</p></div></article>
+    </section>
+
+    <section class="shop" id="shop">
+      <div class="section-heading">
+        <div><span>STORE</span><h2>Scegli il tuo grado</h2></div>
+        <p>Supporta il server e ricevi vantaggi esclusivi<br>anche in-game.</p>
+      </div>
+      <div class="rank-grid">
+        <article class="rank-card">
+          <div class="rank-banner rank-green"><div class="rank-crown">★</div><h3>VIP</h3></div>
+          <div class="rank-content"><div class="price"><b>5</b><span>€</span><small>/ mese</small></div>
+            <ul><li>Tag VIP esclusivo</li><li>Kit mensile</li><li>Priorità nella coda</li><li>Sconto del 10% nello store</li></ul>
+            <button class="buy-button" data-name="VIP" data-price="5.00">Acquista ora</button>
+          </div>
+        </article>
+        <article class="rank-card popular">
+          <div class="popular-label">PIÙ POPOLARE</div>
+          <div class="rank-banner rank-purple"><div class="rank-crown">◆</div><h3>HERO</h3></div>
+          <div class="rank-content"><div class="price"><b>10</b><span>€</span><small>/ mese</small></div>
+            <ul><li>Tutti i vantaggi VIP</li><li>Kit mensile avanzato</li><li>Cosmetici esclusivi</li><li>Sconto del 20% nello store</li></ul>
+            <button class="buy-button" data-name="HERO" data-price="10.00">Acquista ora</button>
+          </div>
+        </article>
+        <article class="rank-card">
+          <div class="rank-banner rank-gold"><div class="rank-crown">♛</div><h3>LEGEND</h3></div>
+          <div class="rank-content"><div class="price"><b>20</b><span>€</span><small>/ mese</small></div>
+            <ul><li>Tutti i vantaggi HERO</li><li>Kit mensile leggendario</li><li>Accesso anticipato agli eventi</li><li>Sconto del 30% nello store</li></ul>
+            <button class="buy-button" data-name="LEGEND" data-price="20.00">Acquista ora</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="community" id="community">
+      <div><span class="discord-symbol">◉</span><div><small>COMMUNITY</small><h2>Entra nel nostro Discord</h2><p>Trova amici, partecipa agli eventi e ricevi assistenza.</p></div></div>
+      <a href="#" target="_blank" rel="noopener">Entra ora <b>→</b></a>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-cube">D</span><span>Dorayaki<span>MC</span></span></a><p>© 2026 DorayakiMC. Tutti i diritti riservati.</p><div><a href="#">Termini</a><a href="#">Privacy</a></div></footer>
+
+  <div class="toast" role="status">IP copiato negli appunti!</div>
+
+  <dialog id="checkout">
+    <form method="dialog">
+      <button class="close-modal" aria-label="Chiudi">×</button>
+      <div class="checkout-icon">◆</div><h2>Completa l'acquisto</h2>
+      <p class="checkout-sub">Inserisci il tuo username Minecraft</p>
+      <label>Username Minecraft<input id="minecraft-user" type="text" placeholder="Es. Steve" required minlength="3" maxlength="16"></label>
+      <div class="checkout-summary"><span id="checkout-name">Rank HERO</span><b id="checkout-price">10,00 €</b></div>
+      <button type="button" id="paypal-button" class="paypal-button"><span>P</span> Paga con <b>PayPal</b></button>
+      <small>Pagamento sicuro tramite PayPal</small>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
