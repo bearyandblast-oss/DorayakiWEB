@@ -1,5 +1,14 @@
-const menuButton = document.querySelector('.menu-toggle');
+// Candidature is a first-class page link on every public page.
 const nav = document.querySelector('.nav');
+if (nav && !nav.querySelector('a[href="applications.html"]')) {
+  const link = document.createElement('a');
+  link.href = 'applications.html';
+  link.textContent = 'Candidature';
+  if (location.pathname.endsWith('/applications.html')) link.classList.add('active');
+  nav.appendChild(link);
+}
+
+const menuButton = document.querySelector('.menu-toggle');
 if (menuButton && nav) {
   menuButton.addEventListener('click', () => {
     const expanded = nav.classList.toggle('is-open');
@@ -32,24 +41,18 @@ document.querySelectorAll('[data-copy]').forEach(button => {
   });
 });
 
-// Mascotte decorativa originale DorayakiMC; non è un'immagine ufficiale Doraemon.
-// Fa una breve comparsa casuale ogni 10 minuti durante la visita.
+// Mascotte decorativa originale DorayakiMC: comparsa casuale, non è un'immagine ufficiale Doraemon.
 if (!document.body.classList.contains('staff-body') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const mascot = document.createElement('div');
   mascot.className = 'dorayaki-bot';
   mascot.setAttribute('aria-hidden', 'true');
   mascot.innerHTML = '<span class="bot-antenna"></span><span class="bot-ear ear-a"></span><span class="bot-ear ear-b"></span><span class="bot-head"><i class="bot-eye eye-a"></i><i class="bot-eye eye-b"></i><i class="bot-blush blush-a"></i><i class="bot-blush blush-b"></i><i class="bot-mouth"></i></span><span class="bot-bell">✦</span><span class="bot-speech">CIAO!</span>';
   document.body.appendChild(mascot);
-  const positions = [
-    { top: '18%', left: '3%' }, { top: '26%', right: '3%' },
-    { bottom: '14%', left: '4%' }, { bottom: '12%', right: '4%' },
-    { top: '48%', left: '2%' }, { top: '54%', right: '2%' }
-  ];
-  const popIn = () => {
-    const position = positions[Math.floor(Math.random() * positions.length)];
-    for (const side of ['top', 'right', 'bottom', 'left']) mascot.style[side] = position[side] || 'auto';
+  const positions = [{top:'18%',left:'3%'},{top:'26%',right:'3%'},{bottom:'14%',left:'4%'},{bottom:'12%',right:'4%'},{top:'48%',left:'2%'},{top:'54%',right:'2%'}];
+  window.setInterval(() => {
+    const spot = positions[Math.floor(Math.random() * positions.length)];
+    for (const side of ['top','right','bottom','left']) mascot.style[side] = spot[side] || 'auto';
     mascot.classList.add('is-visible');
     window.setTimeout(() => mascot.classList.remove('is-visible'), 6000);
-  };
-  window.setInterval(popIn, 10 * 60 * 1000);
+  }, 10 * 60 * 1000);
 }
